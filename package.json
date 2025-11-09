@@ -1,0 +1,15 @@
+{
+  "name": "resume-builder",
+  "version": "1.0.0",
+  "description": "A CV builder that reads JSON data and HTML templates to generate resumes",
+  "main": "lib/builder.js",
+  "bin": {
+    "resume-builder": "./bin/resume-builder.js"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["resume", "cv", "builder", "template"],
+  "author": "",
+  "license": "ISC"
+}

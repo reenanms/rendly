@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{name}} - Resume</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+        .contact {
+            color: #555;
+            margin-bottom: 20px;
+        }
+        .section {
+            margin-bottom: 25px;
+        }
+        .job-title {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .duration {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{name}}</h1>
+    <div class="subtitle">{{title}}</div>
+    
+    <div class="contact">
+        <strong>Email:</strong> {{email}} | 
+        <strong>Phone:</strong> {{phone}} | 
+        <strong>Location:</strong> {{location}}
+    </div>
+    
+    <h2>Summary</h2>
+    <div class="section">
+        {{summary}}
+    </div>
+    
+    <h2>Experience</h2>
+    <div class="section">
+        <div class="job-title">{{experience.position}}</div>
+        <div>{{experience.company}}</div>
+        <div class="duration">{{experience.duration}}</div>
+        <p>{{experience.description}}</p>
+    </div>
+    
+    <h2>Education</h2>
+    <div class="section">
+        <div class="job-title">{{education.degree}}</div>
+        <div>{{education.university}}</div>
+        <div class="duration">{{education.year}}</div>
+    </div>
+    
+    <h2>Skills</h2>
+    <div class="section">
+        {{skills}}
+    </div>
+</body>
+</html>

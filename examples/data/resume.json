@@ -1,0 +1,20 @@
+{
+  "name": "John Doe",
+  "title": "Software Engineer",
+  "email": "john.doe@example.com",
+  "phone": "+1 (555) 123-4567",
+  "location": "San Francisco, CA",
+  "summary": "Experienced software engineer with a passion for building scalable applications and solving complex problems.",
+  "experience": {
+    "company": "Tech Corp",
+    "position": "Senior Software Engineer",
+    "duration": "2020 - Present",
+    "description": "Led development of microservices architecture serving millions of users."
+  },
+  "education": {
+    "degree": "Bachelor of Science in Computer Science",
+    "university": "University of California",
+    "year": "2018"
+  },
+  "skills": "JavaScript, Node.js, React, Python, AWS, Docker"
+}
