@@ -121,7 +121,6 @@ function renderScopedTemplate(templateText, dataObject, scopePrefix = '') {
 }
 
 function renderTemplate(templateText, dataObject) {
-  console.log("intentional lint break")
   if (typeof templateText !== 'string') {
     throw new TypeError('Template must be a string.');
   }
