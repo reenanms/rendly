@@ -72,6 +72,6 @@ npm pack --dry-run       # Verify tarball contents (no tests, AGENTS.md, biome.j
 
 Every push/merge to `main` automatically triggers `.github/workflows/publish.yml`:
 
-- If the `package.json` version is already published on npm, the workflow syncs the runner workspace to the latest published npm version, calculates the SemVer bump from commits since the latest `v*` tag using Conventional Commits (`<type>!:` / `BREAKING CHANGE:` → `major`, `feat:` → `minor`, otherwise → `patch`), bumps the version in the runner (`npm version --no-git-tag-version`), publishes to npm via Trusted Publishing (OIDC) without stored secrets (provenance disabled while the repository is private), and pushes only the `vX.Y.Z` tag (compatible with PR-protected `main` branches).
-- If `package.json` was manually bumped to an unpublished version, that exact version is published as-is and tagged `vX.Y.Z`.
+- `package.json` holds the active `Major.Minor` line using a `-dev` SemVer marker (e.g., `2.0.0-dev`). To start a new minor or major line, bump `package.json` in a PR (e.g., `2.1.0-dev` or `3.0.0-dev`).
+- On merge to `main`, the workflow queries published versions on npm for the current `X.Y` line, computes the next patch `Z` automatically (`X.Y.0` if none exist yet, otherwise `X.Y.(maxZ + 1)`), sets that exact version in the runner (`npm version --no-git-tag-version`), publishes to npm via Trusted Publishing (OIDC) without stored secrets (provenance disabled while the repository is private), and pushes only the `vX.Y.Z` tag (fully compatible with PR-protected `main` branches).
 - You can also trigger publishing manually via `workflow_dispatch`.
