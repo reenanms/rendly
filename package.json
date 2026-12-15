@@ -1,0 +1,57 @@
+{
+  "name": "@reenanms/rendoc",
+  "version": "2.0.2",
+  "description": "CLI tool and library to render HTML and PDF documents from JSON data and HTML templates",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "rendoc": "bin/rendoc.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "bin/",
+    "src/"
+  ],
+  "scripts": {
+    "start": "node bin/rendoc.js",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "test": "node --test",
+    "prepublishOnly": "npm run lint && npm test"
+  },
+  "keywords": [
+    "template",
+    "document",
+    "render",
+    "html",
+    "pdf",
+    "json",
+    "cli",
+    "generator"
+  ],
+  "author": "Renan Martins",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/reenanms/rendoc.git"
+  },
+  "bugs": {
+    "url": "https://github.com/reenanms/rendoc/issues"
+  },
+  "homepage": "https://github.com/reenanms/rendoc#readme",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "commander": "^14.0.0",
+    "puppeteer": "^26.1.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11"
+  }
+}

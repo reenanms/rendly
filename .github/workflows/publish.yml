@@ -1,0 +1,115 @@
+name: Publish to npm
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Ensure npm supports Trusted Publishing (OIDC)
+        run: npm install -g npm@latest && npm --version
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run linter
+        run: npm run lint
+
+      - name: Run tests
+        run: npm test
+
+      - name: Determine version
+        id: version
+        run: |
+          PKG_NAME="$(node -p "require('./package.json').name")"
+          CURRENT_VERSION="$(node -p "require('./package.json').version")"
+          PUBLISHED_CURRENT="$(npm view "${PKG_NAME}@${CURRENT_VERSION}" version 2>/dev/null || true)"
+
+          if [ "$PUBLISHED_CURRENT" != "$CURRENT_VERSION" ]; then
+            echo "Version ${CURRENT_VERSION} is not yet published on npm; publishing as-is."
+            echo "version=${CURRENT_VERSION}" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          LATEST_PUBLISHED="$(npm view "${PKG_NAME}" version 2>/dev/null || true)"
+          if [ -n "$LATEST_PUBLISHED" ] && [ "$LATEST_PUBLISHED" != "$CURRENT_VERSION" ]; then
+            echo "Syncing runner version (${CURRENT_VERSION}) to latest published npm version (${LATEST_PUBLISHED}) before bumping."
+            npm version --no-git-tag-version --allow-same-version "$LATEST_PUBLISHED"
+          fi
+
+          LAST_TAG="$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)"
+          if [ -n "$LAST_TAG" ]; then
+            COMMIT_RANGE="${LAST_TAG}..HEAD"
+          else
+            COMMIT_RANGE="HEAD"
+          fi
+
+          BUMP="$(COMMIT_RANGE="$COMMIT_RANGE" node -e '
+            const { execFileSync } = require("node:child_process");
+            const range = process.env.COMMIT_RANGE;
+            const log = execFileSync("git", ["log", range, "--format=%s%n%b%n---COMMIT-SEP---"], {
+              encoding: "utf8"
+            });
+            const commits = log
+              .split("---COMMIT-SEP---")
+              .map((entry) => entry.trim())
+              .filter(Boolean);
+
+            let bump = "patch";
+            for (const commit of commits) {
+              const [subject, ...rest] = commit.split(/\r?\n/);
+              const body = rest.join("\n");
+              if (/^[a-z]+(\([^)]+\))?!:/i.test(subject) || /^BREAKING[ -]CHANGE:/m.test(body)) {
+                bump = "major";
+                break;
+              }
+              if (/^feat(\([^)]+\))?:/i.test(subject)) {
+                bump = "minor";
+              }
+            }
+            process.stdout.write(bump);
+          ')"
+
+          echo "Detected SemVer bump from ${COMMIT_RANGE}: ${BUMP}"
+          npm version --no-git-tag-version "$BUMP"
+          NEW_VERSION="$(node -p "require('./package.json').version")"
+          echo "version=${NEW_VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish package to npm
+        env:
+          NPM_CONFIG_PROVENANCE: false
+        run: npm publish --access public
+
+      - name: Tag published release
+        run: |
+          TARGET_TAG="v${{ steps.version.outputs.version }}"
+          if ! git rev-parse "$TARGET_TAG" >/dev/null 2>&1; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag "$TARGET_TAG"
+            git push origin "$TARGET_TAG"
+          fi
