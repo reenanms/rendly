@@ -328,6 +328,10 @@ test('CLI prints package version with --version', () => {
   assert.equal(versionOut.trim(), pkg.version);
 });
 
+test('intentional failure to verify PR check blocking', () => {
+  assert.equal(1, 2);
+});
+
 test('CLI renders HTML with explicit -d, -t, -o, and -f options', () => {
   withTempDir('rendoc-cli-opts-', (tmpDir) => {
     fs.writeFileSync(path.join(tmpDir, 'doc.json'), JSON.stringify(SAMPLE_DATA), 'utf8');
