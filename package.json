@@ -1,13 +1,13 @@
 {
-  "name": "@reenanms/rendoc",
-  "version": "2.0.0-dev",
-  "description": "CLI tool and library to render HTML and PDF documents from JSON data and HTML templates",
+  "name": "rendly",
+  "version": "1.0.0-dev",
+  "description": "Lightweight CLI tool and library to render HTML and PDF documents from JSON data and HTML templates",
   "main": "src/index.js",
   "exports": {
     ".": "./src/index.js"
   },
   "bin": {
-    "rendoc": "bin/rendoc.js"
+    "rendly": "bin/rendly.js"
   },
   "publishConfig": {
     "access": "public"
@@ -17,7 +17,7 @@
     "src/"
   ],
   "scripts": {
-    "start": "node bin/rendoc.js",
+    "start": "node bin/rendly.js",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "format": "biome format --write .",
@@ -32,18 +32,24 @@
     "pdf",
     "json",
     "cli",
-    "generator"
+    "generator",
+    "puppeteer",
+    "html-to-pdf"
   ],
-  "author": "Renan Martins",
+  "author": {
+    "name": "Renan Martins",
+    "email": "reenanms@gmail.com",
+    "url": "https://github.com/reenanms"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/reenanms/rendoc.git"
+    "url": "git+https://github.com/reenanms/rendly.git"
   },
   "bugs": {
-    "url": "https://github.com/reenanms/rendoc/issues"
+    "url": "https://github.com/reenanms/rendly/issues"
   },
-  "homepage": "https://github.com/reenanms/rendoc#readme",
+  "homepage": "https://github.com/reenanms/rendly#readme",
   "engines": {
     "node": ">=22.12.0"
   },

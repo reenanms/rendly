@@ -86,7 +86,7 @@ jobs:
 
       - name: Publish package to npm
         env:
-          NPM_CONFIG_PROVENANCE: false
+          NPM_CONFIG_PROVENANCE: true
         run: npm publish --access public
 
       - name: Tag published release

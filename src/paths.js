@@ -24,7 +24,7 @@ function resolveDataPath(dataInput) {
   }
 
   throw new Error(
-    `Data file not found: "${dataInput}". Run "rendoc init" to create starter files (data.json and template.html), or specify a valid JSON file path.`
+    `Data file not found: "${dataInput}". Run "rendly init" to create starter files (data.json and template.html), or specify a valid JSON file path.`
   );
 }
 
@@ -46,7 +46,7 @@ function resolveTemplatePath(templateInput) {
   }
 
   throw new Error(
-    `Template not found: "${templateInput}". Run "rendoc init" to create starter files (data.json and template.html), or specify a path to an HTML file or template folder.`
+    `Template not found: "${templateInput}". Run "rendly init" to create starter files (data.json and template.html), or specify a path to an HTML file or template folder.`
   );
 }
 

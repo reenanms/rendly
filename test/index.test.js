@@ -7,11 +7,11 @@ const os = require('node:os');
 const path = require('node:path');
 const { execFileSync, spawnSync } = require('node:child_process');
 
-const rendoc = require('../src');
-const { renderTemplate, buildDocument, generateDocument } = rendoc;
+const rendly = require('../src');
+const { renderTemplate, buildDocument, generateDocument } = rendly;
 const { initStarterFiles } = require('../src/init');
 
-const CLI_PATH = path.join(__dirname, '..', 'bin', 'rendoc.js');
+const CLI_PATH = path.join(__dirname, '..', 'bin', 'rendly.js');
 
 const SAMPLE_DATA = {
   title: 'Quarterly Report',
@@ -61,7 +61,7 @@ async function withTempDirAsync(prefix, fn) {
 }
 
 test('public API exports only renderTemplate, buildDocument, and generateDocument', () => {
-  assert.deepEqual(Object.keys(rendoc).sort(), [
+  assert.deepEqual(Object.keys(rendly).sort(), [
     'buildDocument',
     'generateDocument',
     'renderTemplate'
@@ -137,7 +137,7 @@ test('renderTemplate rejects non-string template inputs', () => {
 });
 
 test('buildDocument resolves direct HTML files, extensionless names, and template folders', () => {
-  withTempDir('rendoc-build-', (tmpDir) => {
+  withTempDir('rendly-build-', (tmpDir) => {
     const dataPath = path.join(tmpDir, 'data.json');
     const htmlFilePath = path.join(tmpDir, 'template.html');
     const folderPath = path.join(tmpDir, 'custom-dir');
@@ -157,7 +157,7 @@ test('buildDocument resolves direct HTML files, extensionless names, and templat
 });
 
 test('buildDocument throws an actionable error for missing data files', () => {
-  withTempDir('rendoc-missing-data-', (tmpDir) => {
+  withTempDir('rendly-missing-data-', (tmpDir) => {
     const tplPath = path.join(tmpDir, 'template.html');
     fs.writeFileSync(tplPath, '<p>${title}</p>', 'utf8');
 
@@ -169,16 +169,16 @@ test('buildDocument throws an actionable error for missing data files', () => {
 });
 
 test('buildDocument throws an actionable error for missing templates', () => {
-  withTempDir('rendoc-missing-tpl-', (tmpDir) => {
+  withTempDir('rendly-missing-tpl-', (tmpDir) => {
     const dataPath = path.join(tmpDir, 'data.json');
     fs.writeFileSync(dataPath, JSON.stringify(SAMPLE_DATA), 'utf8');
 
-    assert.throws(() => buildDocument(dataPath, 'non-existent-template'), /rendoc init/);
+    assert.throws(() => buildDocument(dataPath, 'non-existent-template'), /rendly init/);
   });
 });
 
 test('buildDocument includes file path when JSON data is malformed', () => {
-  withTempDir('rendoc-bad-json-', (tmpDir) => {
+  withTempDir('rendly-bad-json-', (tmpDir) => {
     const dataPath = path.join(tmpDir, 'broken.json');
     const tplPath = path.join(tmpDir, 'template.html');
     fs.writeFileSync(dataPath, '{ invalid json', 'utf8');
@@ -199,7 +199,7 @@ test('generateDocument rejects unsupported output formats', async () => {
 });
 
 test('generateDocument avoids duplicating output file extension', async () => {
-  await withTempDirAsync('rendoc-gen-ext-', async (tmpDir) => {
+  await withTempDirAsync('rendly-gen-ext-', async (tmpDir) => {
     const dataBase = path.join(tmpDir, 'report-data');
     const templateBase = path.join(tmpDir, 'report-template');
     fs.writeFileSync(`${dataBase}.json`, JSON.stringify(SAMPLE_DATA), 'utf8');
@@ -220,7 +220,7 @@ test('generateDocument avoids duplicating output file extension', async () => {
 });
 
 test('generateDocument creates missing parent directories for nested output paths', async () => {
-  await withTempDirAsync('rendoc-nested-out-', async (tmpDir) => {
+  await withTempDirAsync('rendly-nested-out-', async (tmpDir) => {
     const dataPath = path.join(tmpDir, 'data.json');
     const tplPath = path.join(tmpDir, 'template.html');
     fs.writeFileSync(dataPath, JSON.stringify({ title: 'Nested Output' }), 'utf8');
@@ -241,7 +241,7 @@ test('generateDocument creates missing parent directories for nested output path
 });
 
 test('initStarterFiles checks all files before writing to avoid partial initialization', () => {
-  withTempDir('rendoc-init-atomic-', (tmpDir) => {
+  withTempDir('rendly-init-atomic-', (tmpDir) => {
     const templatePath = path.join(tmpDir, 'template.html');
     const dataPath = path.join(tmpDir, 'data.json');
     fs.writeFileSync(templatePath, 'custom-template', 'utf8');
@@ -253,7 +253,7 @@ test('initStarterFiles checks all files before writing to avoid partial initiali
 });
 
 test('initStarterFiles overwrites existing files when force is true', () => {
-  withTempDir('rendoc-init-force-', (tmpDir) => {
+  withTempDir('rendly-init-force-', (tmpDir) => {
     const templatePath = path.join(tmpDir, 'template.html');
     const dataPath = path.join(tmpDir, 'data.json');
     fs.writeFileSync(templatePath, 'custom-template', 'utf8');
@@ -261,14 +261,14 @@ test('initStarterFiles overwrites existing files when force is true', () => {
     initStarterFiles({ cwd: tmpDir, force: true });
 
     const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
-    assert.equal(data.title, '@reenanms/rendoc');
+    assert.equal(data.title, 'rendly');
     assert.equal(data.author.name, 'Renan Martins');
     assert.match(fs.readFileSync(templatePath, 'utf8'), /<!DOCTYPE html>/);
   });
 });
 
-test('CLI supports "rendoc init" followed by "rendoc" with zero flags', () => {
-  withTempDir('rendoc-cli-flow-', (tmpDir) => {
+test('CLI supports "rendly init" followed by "rendly" with zero flags', () => {
+  withTempDir('rendly-cli-flow-', (tmpDir) => {
     const initOut = execFileSync(process.execPath, [CLI_PATH, 'init'], {
       cwd: tmpDir,
       encoding: 'utf8'
@@ -286,16 +286,17 @@ test('CLI supports "rendoc init" followed by "rendoc" with zero flags', () => {
     const outputHtmlPath = path.join(tmpDir, 'output.html');
     assert.ok(fs.existsSync(outputHtmlPath));
     const html = fs.readFileSync(outputHtmlPath, 'utf8');
-    assert.match(html, /@reenanms\/rendoc/);
+    assert.match(html, /<h1>rendly<\/h1>/);
     assert.match(html, /Renan Martins/);
     assert.match(html, /reenanms@gmail\.com/);
-    assert.match(html, /https:\/\/github\.com\/reenanms\/rendoc/);
+    assert.match(html, /https:\/\/github\.com\/reenanms\/rendly/);
+    assert.match(html, /https:\/\/www\.npmjs\.com\/package\/rendly/);
     assert.doesNotMatch(html, /\$\{[^}]+\}/);
   });
 });
 
 test('CLI init refuses to overwrite existing files unless -f or --force is passed', () => {
-  withTempDir('rendoc-cli-force-', (tmpDir) => {
+  withTempDir('rendly-cli-force-', (tmpDir) => {
     execFileSync(process.execPath, [CLI_PATH, 'init'], { cwd: tmpDir, encoding: 'utf8' });
 
     const dataPath = path.join(tmpDir, 'data.json');
@@ -311,7 +312,7 @@ test('CLI init refuses to overwrite existing files unless -f or --force is passe
     assert.equal(fs.readFileSync(dataPath, 'utf8'), '{"custom":true}');
 
     execFileSync(process.execPath, [CLI_PATH, 'init', '-f'], { cwd: tmpDir, encoding: 'utf8' });
-    assert.equal(JSON.parse(fs.readFileSync(dataPath, 'utf8')).title, '@reenanms/rendoc');
+    assert.equal(JSON.parse(fs.readFileSync(dataPath, 'utf8')).title, 'rendly');
 
     fs.writeFileSync(templatePath, '<p>custom</p>', 'utf8');
     execFileSync(process.execPath, [CLI_PATH, 'init', '--force'], {
@@ -329,7 +330,7 @@ test('CLI prints package version with --version', () => {
 });
 
 test('CLI renders HTML with explicit -d, -t, -o, and -f options', () => {
-  withTempDir('rendoc-cli-opts-', (tmpDir) => {
+  withTempDir('rendly-cli-opts-', (tmpDir) => {
     fs.writeFileSync(path.join(tmpDir, 'doc.json'), JSON.stringify(SAMPLE_DATA), 'utf8');
     fs.writeFileSync(path.join(tmpDir, 'custom.html'), SAMPLE_TEMPLATE, 'utf8');
 

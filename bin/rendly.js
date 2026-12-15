@@ -10,7 +10,7 @@ const { initStarterFiles } = require('../src/init');
 const program = new Command();
 
 program
-  .name('rendoc')
+  .name('rendly')
   .description(pkg.description)
   .version(pkg.version)
   .enablePositionalOptions()
@@ -47,7 +47,7 @@ program
     for (const filePath of createdFiles) {
       console.log(`  - ${path.basename(filePath)}`);
     }
-    console.log('\nRun "rendoc" to generate output.html (or "rendoc -f pdf" for PDF).');
+    console.log('\nRun "rendly" to generate output.html (or "rendly -f pdf" for PDF).');
   });
 
 program.parseAsync(process.argv).catch((err) => {

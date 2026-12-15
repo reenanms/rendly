@@ -1,10 +1,10 @@
 # AGENTS.md
 
-Guidance and repository memory for AI coding agents working on `@reenanms/rendoc`.
+Guidance and repository memory for AI coding agents working on `rendly`.
 
 ## Project Overview
 
-- **Package name:** `@reenanms/rendoc` (CLI binary: `rendoc`)
+- **Package name:** `rendly` (CLI binary: `rendly`)
 - **Purpose:** Generic Node.js CLI tool and library that reads JSON data and applies it to HTML templates to render **HTML** or **PDF** documents (via Puppeteer).
 - **Domain boundary:** This is a **generic document/template renderer**. Do **not** introduce domain-specific terminology (such as CV/resume references) into code, templates, CLI flags, or documentation.
 - **Language:** All code, identifiers, comments, CLI messages, tests, commit messages, and documentation **must be written in English**.
@@ -13,13 +13,13 @@ Guidance and repository memory for AI coding agents working on `@reenanms/rendoc
 
 ```text
 bin/
-  rendoc.js              # CLI entrypoint (#!/usr/bin/env node, MUST use LF line endings)
+  rendly.js              # CLI entrypoint (#!/usr/bin/env node, MUST use LF line endings)
 src/
   index.js               # Public library API facade (renderTemplate, buildDocument, generateDocument)
   engine.js              # Internal pure template parser & single-pass renderer (not publicly exported)
   paths.js               # Internal helpers for data/template/output path resolution (not publicly exported)
   pdf.js                 # Internal Puppeteer HTML-to-PDF conversion boundary (not publicly exported)
-  init.js                # Internal starter scaffolding for `rendoc init` (not publicly exported)
+  init.js                # Internal starter scaffolding for `rendly init` (not publicly exported)
 test/
   index.test.js          # Unit & CLI integration tests using Node's built-in node:test runner
 package.json             # Package metadata, exports map, files whitelist, scripts
@@ -46,12 +46,12 @@ Keep internal helpers (e.g., `initStarterFiles`, path resolvers, PDF converter, 
 - **Replacement safety:** Render placeholders in a single left-to-right token pass (so `$` sequences and literal `${...}` inside user data are never misinterpreted or re-evaluated), and resolve properties strictly via `Object.hasOwn` so inherited prototype properties never leak.
 - **Missing values:** Missing/`null` scalar fields render as `""`; missing/non-array lists render nothing. Unclosed placeholders or list blocks throw explicit `Error`s.
 - **Path resolution:** `resolveDataPath` and `resolveOutputPath` must not duplicate extensions (`.json`, `.html`, `.pdf`). `resolveTemplatePath` checks: (1) direct file path, (2) `<input>.html` if not already ending in `.html`, (3) `<dir>/index.html`.
-- **CLI starter flow:** `rendoc init` creates `data.json` and `template.html` in the current working directory (refusing to overwrite existing files unless `-f` / `--force` is passed), so `rendoc init` followed by `rendoc` works out of the box with default options (`data`, `template`, `output`).
+- **CLI starter flow:** `rendly init` creates `data.json` and `template.html` in the current working directory (refusing to overwrite existing files unless `-f` / `--force` is passed), so `rendly init` followed by `rendly` works out of the box with default options (`data`, `template`, `output`).
 
 ## Conventions & Packaging Rules
 
 - **Module format:** CommonJS (`'use strict'`), targeting Node.js `>=22.12.0` (aligned with `puppeteer` and `commander` engine requirements).
-- **Line endings:** Pure **LF (`\n`)** everywhere. Never introduce CRLF (`\r\n`), especially in `bin/rendoc.js`, as CRLF breaks the shebang on Linux/macOS.
+- **Line endings:** Pure **LF (`\n`)** everywhere. Never introduce CRLF (`\r\n`), especially in `bin/rendly.js`, as CRLF breaks the shebang on Linux/macOS.
 - **npm tarball hygiene:**
   - `package.json` `"files"` is strictly whitelisted to `["bin/", "src/"]` (npm automatically includes `README.md`, `LICENSE`, and `package.json`).
   - Keep `AGENTS.md`, `biome.json`, `test/`, and local generated artifacts (`output.html`, `output.pdf`, `*.pdf`) **out** of the published tarball.
@@ -72,6 +72,6 @@ npm pack --dry-run       # Verify tarball contents (no tests, AGENTS.md, biome.j
 
 Every push/merge to `main` automatically triggers `.github/workflows/publish.yml`:
 
-- `package.json` holds the active `Major.Minor` line using a `-dev` SemVer marker (e.g., `2.0.0-dev`). To start a new minor or major line, bump `package.json` in a PR (e.g., `2.1.0-dev` or `3.0.0-dev`).
-- On merge to `main`, the workflow queries published versions on npm for the current `X.Y` line, computes the next patch `Z` automatically (`X.Y.0` if none exist yet, otherwise `X.Y.(maxZ + 1)`), sets that exact version in the runner (`npm version --no-git-tag-version`), publishes to npm via Trusted Publishing (OIDC) without stored secrets (provenance disabled while the repository is private), and pushes only the `vX.Y.Z` tag (fully compatible with PR-protected `main` branches).
+- `package.json` holds the active `Major.Minor` line using a `-dev` SemVer marker (e.g., `1.0.0-dev`). To start a new minor or major line, bump `package.json` in a PR (e.g., `1.1.0-dev` or `2.0.0-dev`).
+- On merge to `main`, the workflow queries published versions on npm for the current `X.Y` line, computes the next patch `Z` automatically (`X.Y.0` if none exist yet, otherwise `X.Y.(maxZ + 1)`), sets that exact version in the runner (`npm version --no-git-tag-version`), publishes to npm via Trusted Publishing (OIDC) with provenance enabled without stored secrets, and pushes only the `vX.Y.Z` tag (fully compatible with PR-protected `main` branches).
 - You can also trigger publishing manually via `workflow_dispatch`.
