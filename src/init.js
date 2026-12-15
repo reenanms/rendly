@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const STARTER_DATA = {
-  title: '@reenanms/rendoc',
+  title: 'rendly',
   subtitle: 'Lightweight HTML & PDF Document Renderer',
   license: 'MIT',
   author: {
@@ -14,8 +14,8 @@ const STARTER_DATA = {
     githubUrl: 'https://github.com/reenanms'
   },
   links: {
-    repository: 'https://github.com/reenanms/rendoc',
-    npm: 'https://www.npmjs.com/package/@reenanms/rendoc'
+    repository: 'https://github.com/reenanms/rendly',
+    npm: 'https://www.npmjs.com/package/rendly'
   },
   tags: ['Node.js', 'CLI', 'HTML', 'PDF', 'Puppeteer', 'JSON Templates'],
   summary:
@@ -25,8 +25,8 @@ const STARTER_DATA = {
       heading: 'Quick Start',
       body: 'Initialize starter files in the current directory and render your document in two commands:',
       items: [
-        'Run "rendoc init" to create data.json and template.html in the current directory.',
-        'Run "rendoc" to generate output.html, or "rendoc -f pdf" to generate output.pdf.',
+        'Run "rendly init" to create data.json and template.html in the current directory.',
+        'Run "rendly" to generate output.html, or "rendly -f pdf" to generate output.pdf.',
         'Customize data.json and template.html freely, or pass custom paths with -d, -t, and -o.'
       ]
     },
@@ -41,7 +41,7 @@ const STARTER_DATA = {
     },
     {
       heading: 'Programmatic API',
-      body: 'Use @reenanms/rendoc directly inside any Node.js (>= 22.12.0) application:',
+      body: 'Use rendly directly inside any Node.js (>= 22.12.0) application:',
       items: [
         'renderTemplate(templateText, dataObject) — synchronous in-memory HTML rendering.',
         'buildDocument(dataInput, templateInput) — loads JSON data and HTML template files into an HTML string.',

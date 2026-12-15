@@ -1,8 +1,8 @@
-# @reenanms/rendoc
+# rendly
 
-[![npm version](https://img.shields.io/npm/v/@reenanms/rendoc.svg)](https://www.npmjs.com/package/@reenanms/rendoc)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/reenanms/rendoc/blob/main/LICENSE)
-[![Node.js](https://img.shields.io/node/v/@reenanms/rendoc.svg)](https://nodejs.org/)
+[![npm version](https://img.shields.io/npm/v/rendly.svg)](https://www.npmjs.com/package/rendly)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/reenanms/rendly/blob/main/LICENSE)
+[![Node.js](https://img.shields.io/node/v/rendly.svg)](https://nodejs.org/)
 
 A lightweight Node.js CLI tool and library to render **HTML** and **PDF** documents by applying JSON data to HTML templates.
 
@@ -10,7 +10,7 @@ A lightweight Node.js CLI tool and library to render **HTML** and **PDF** docume
 
 - **Simple template syntax**: scalar variables, nested dot-paths (`${author.name}`), primitive lists, object lists, and nested lists (`${begin:list}...${end:list}`).
 - **HTML & PDF output**: generate standalone HTML files or render print-ready PDFs via Puppeteer.
-- **Instant starter scaffolding**: run `rendoc init` to create ready-to-edit `data.json` and `template.html` files in the current directory.
+- **Instant starter scaffolding**: run `rendly init` to create ready-to-edit `data.json` and `template.html` files in the current directory.
 - **CLI & Programmatic API**: run directly via `npx` / global CLI or import into any Node.js project.
 - **Safe rendering**: missing fields render cleanly as empty strings, and `$` characters in data values are preserved without corruption.
 
@@ -21,23 +21,23 @@ A lightweight Node.js CLI tool and library to render **HTML** and **PDF** docume
 
 ## Installation
 
-Install globally to use the `rendoc` command anywhere:
+Install globally to use the `rendly` command anywhere:
 
 ```bash
-npm install -g @reenanms/rendoc
+npm install -g rendly
 ```
 
 Run directly without installing using `npx`:
 
 ```bash
-npx @reenanms/rendoc init
-npx @reenanms/rendoc
+npx rendly init
+npx rendly
 ```
 
 Install locally to use the programmatic API in a project:
 
 ```bash
-npm install @reenanms/rendoc
+npm install rendly
 ```
 
 ## Quick Start
@@ -45,21 +45,21 @@ npm install @reenanms/rendoc
 Create starter `data.json` and `template.html` files in the current directory and render your first document:
 
 ```bash
-rendoc init
-rendoc
+rendly init
+rendly
 ```
 
 This generates `output.html` using `data.json` and `template.html`. To generate a PDF instead:
 
 ```bash
-rendoc -f pdf
+rendly -f pdf
 ```
 
 ## CLI Usage
 
 ```bash
-rendoc [options]
-rendoc init [options]
+rendly [options]
+rendly init [options]
 ```
 
 ### Render Options
@@ -73,7 +73,7 @@ rendoc init [options]
 | `-V, --version` | Output the version number | — |
 | `-h, --help` | Display help information | — |
 
-### `rendoc init`
+### `rendly init`
 
 Creates starter `data.json` and `template.html` files in the current directory. Refuses to overwrite existing files unless `--force` (`-f`) is specified.
 
@@ -85,34 +85,34 @@ Creates starter `data.json` and `template.html` files in the current directory. 
 
 ```bash
 # Create starter data.json and template.html in the current directory
-rendoc init
+rendly init
 
 # Overwrite existing starter files
-rendoc init --force
+rendly init --force
 
 # Render HTML using default data.json and template.html -> output.html
-rendoc
+rendly
 
 # Render PDF using default data.json and template.html -> output.pdf
-rendoc -f pdf
+rendly -f pdf
 
 # Render using custom file paths
-rendoc -d report-data.json -t custom.html -o report -f pdf
+rendly -d report-data.json -t custom.html -o report -f pdf
 
 # Render using a template folder (reads ./my-template/index.html)
-rendoc -d data.json -t ./my-template -o report
+rendly -d data.json -t ./my-template -o report
 ```
 
 ## Programmatic API
 
-`@reenanms/rendoc` exports three functions:
+`rendly` exports three functions:
 
 ```js
 const {
   renderTemplate,
   buildDocument,
   generateDocument
-} = require('@reenanms/rendoc');
+} = require('rendly');
 ```
 
 ### `renderTemplate(templateText, dataObject)`
@@ -193,13 +193,13 @@ ${end:sections}
 - Missing, `null`, or non-array list values render nothing.
 - Unclosed `${...}` placeholders or missing `${end:<path>}` tags throw an `Error`.
 
-## Starter Example (`rendoc init`)
+## Starter Example (`rendly init`)
 
-Running `rendoc init` creates `template.html` and a matching `data.json` showcasing `@reenanms/rendoc`:
+Running `rendly init` creates `template.html` and a matching `data.json` showcasing `rendly`:
 
 ```json
 {
-  "title": "@reenanms/rendoc",
+  "title": "rendly",
   "subtitle": "Lightweight HTML & PDF Document Renderer",
   "license": "MIT",
   "author": {
@@ -209,8 +209,8 @@ Running `rendoc init` creates `template.html` and a matching `data.json` showcas
     "githubUrl": "https://github.com/reenanms"
   },
   "links": {
-    "repository": "https://github.com/reenanms/rendoc",
-    "npm": "https://www.npmjs.com/package/@reenanms/rendoc"
+    "repository": "https://github.com/reenanms/rendly",
+    "npm": "https://www.npmjs.com/package/rendly"
   },
   "tags": ["Node.js", "CLI", "HTML", "PDF", "Puppeteer", "JSON Templates"],
   "summary": "A lightweight Node.js CLI tool and library that applies JSON data to plain HTML templates to generate standalone HTML files and print-ready PDF documents.",
@@ -219,8 +219,8 @@ Running `rendoc init` creates `template.html` and a matching `data.json` showcas
       "heading": "Quick Start",
       "body": "Initialize starter files in the current directory and render your document in two commands:",
       "items": [
-        "Run \"rendoc init\" to create data.json and template.html in the current directory.",
-        "Run \"rendoc\" to generate output.html, or \"rendoc -f pdf\" to generate output.pdf.",
+        "Run \"rendly init\" to create data.json and template.html in the current directory.",
+        "Run \"rendly\" to generate output.html, or \"rendly -f pdf\" to generate output.pdf.",
         "Customize data.json and template.html freely, or pass custom paths with -d, -t, and -o."
       ]
     },
@@ -235,7 +235,7 @@ Running `rendoc init` creates `template.html` and a matching `data.json` showcas
     },
     {
       "heading": "Programmatic API",
-      "body": "Use @reenanms/rendoc directly inside any Node.js (>= 22.12.0) application:",
+      "body": "Use rendly directly inside any Node.js (>= 22.12.0) application:",
       "items": [
         "renderTemplate(templateText, dataObject) — synchronous in-memory HTML rendering.",
         "buildDocument(dataInput, templateInput) — loads JSON data and HTML template files into an HTML string.",
